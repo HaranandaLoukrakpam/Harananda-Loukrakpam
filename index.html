@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harananda Loukrakpam</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #000000;
+      font-family: "Times New Roman", Times, serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    main {
+      text-align: center;
+      max-width: 540px;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: 2.15rem;
+      font-weight: bold;
+      font-style: italic;
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+    }
+
+    .hero-image {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto 18px auto;
+    }
+
+    .clock {
+      font-size: 1.08rem;
+      font-style: italic;
+      margin-bottom: 15px;
+    }
+
+    nav {
+      font-size: 1.02rem;
+    }
+
+    nav a {
+      color: #0000ee;
+      text-decoration: underline;
+    }
+
+    nav a:visited {
+      color: #551a8b;
+    }
+
+    nav span {
+      color: #555555;
+      margin: 0 4px;
+    }
+
+    footer {
+      position: fixed;
+      bottom: 18px;
+      right: 22px;
+      text-align: right;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      color: #333333;
+    }
+
+    @media (max-width: 600px) {
+      footer {
+        position: static;
+        margin-top: 56px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+    <h1>「Harananda Loukrakpam」</h1>
+    <img src="ph.png" alt="Landscape" class="hero-image">
+    <div class="clock" id="live-clock">TIME IN IMPHAL - --:--:-- -- IST</div>
+    <nav>
+      <a href="about.html">About</a><span>//</span>
+      <a href="social.html">Social</a><span>//</span>
+      <a href="music.html">Music</a><span>//</span>
+      <a href="now.html">Now</a>
+    </nav>
+  </main>
+
+  <footer>
+    <div>loukrakpamharananda@gmail.com</div>
+    <div>Imphal-East, Manipur</div>
+    <div>India</div>
+  </footer>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const formatter = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Kolkata",
+        hour: "numeric",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      });
+      document.getElementById("live-clock").textContent =
+        "TIME IN IMPHAL - " + formatter.format(now) + " IST";
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+
+</body>
+</html>
